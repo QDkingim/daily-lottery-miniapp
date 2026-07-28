@@ -1,23 +1,63 @@
-import { LotteryType } from "./lottery"
+import { formatNumber, LotteryType, NumberWeight } from "./lottery"
+
+const stats = require("./stats") as {
+  buildWeights(draws: DrawResult[], area: "front" | "back", max: number): NumberWeight[]
+}
 
 export interface DrawResult {
   lottery: LotteryType
   lotteryName: string
   issue: string
   drawDate: string
+  frontNumbers: number[]
+  backNumbers: number[]
   frontText: string[]
   backText: string[]
+  saleAmount?: string
+  source: string
   note: string
 }
 
-// Placeholder adapter: replace with validated server data before production release.
-export const DEMO_DRAWS: DrawResult[] = [
-  {
-    lottery: "ssq", lotteryName: "双色球", issue: "演示 001", drawDate: "数据接口待接入",
-    frontText: ["03", "08", "12", "19", "26", "31"], backText: ["09"], note: "演示数据，不是实际开奖结果"
-  },
-  {
-    lottery: "dlt", lotteryName: "大乐透", issue: "演示 001", drawDate: "数据接口待接入",
-    frontText: ["02", "11", "17", "24", "33"], backText: ["04", "10"], note: "演示数据，不是实际开奖结果"
+interface CloudDraw {
+  lottery: LotteryType
+  lotteryName: string
+  issue: string
+  drawDate: string
+  frontNumbers: number[]
+  backNumbers: number[]
+  saleAmount?: string
+  source: string
+}
+
+interface CloudResult {
+  ok: boolean
+  message?: string
+  data?: Partial<Record<LotteryType, CloudDraw[]>>
+}
+
+export async function fetchDraws(refresh = false): Promise<Record<LotteryType, DrawResult[]>> {
+  const response = await wx.cloud.callFunction({
+    name: "lotteryData",
+    data: { action: refresh ? "refresh" : "list" }
+  })
+  const result = response.result as CloudResult
+  if (!result?.ok || !result.data) throw new Error(result?.message || "开奖数据获取失败")
+
+  return {
+    ssq: formatDraws(result.data.ssq || []),
+    dlt: formatDraws(result.data.dlt || [])
   }
-]
+}
+
+function formatDraws(draws: CloudDraw[]): DrawResult[] {
+  return draws.map((draw) => ({
+    ...draw,
+    frontText: draw.frontNumbers.map(formatNumber),
+    backText: draw.backNumbers.map(formatNumber),
+    note: "数据来自阿里云市场接口，请以官方开奖结果为准"
+  }))
+}
+
+export function buildWeights(draws: DrawResult[], area: "front" | "back", max: number): NumberWeight[] {
+  return stats.buildWeights(draws, area, max)
+}

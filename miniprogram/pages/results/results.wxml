@@ -2,22 +2,25 @@
   <view class="page-head">
     <view class="kicker">DRAW ARCHIVE</view>
     <view class="headline">开奖结果</view>
-    <view class="intro">正式数据接口接入前，本页只展示带标识的演示内容。</view>
+    <view class="intro">展示双色球与大乐透最新一期数据，请以官方开奖结果为准。</view>
   </view>
-  <view class="warning">演示模式 · 请勿据此核对实际彩票</view>
+  <view class="warning" wx:if="{{error}}">{{error}}</view>
+  <view class="loading" wx:if="{{loading}}">正在读取开奖数据…</view>
   <view class="result-card" wx:for="{{draws}}" wx:key="lottery">
     <view class="result-top">
       <view>
         <view class="lottery-name">{{item.lotteryName}}</view>
         <view class="issue">{{item.issue}} · {{item.drawDate}}</view>
       </view>
-      <view class="demo-stamp">DEMO</view>
+      <view class="demo-stamp">已校验</view>
     </view>
     <number-balls front="{{item.frontText}}" back="{{item.backText}}" compact />
     <view class="result-note">{{item.note}}</view>
   </view>
+  <view class="empty" wx:if="{{!loading && !draws.length}}">暂时没有可显示的开奖数据</view>
+  <button class="refresh" bindtap="refresh" loading="{{loading}}">刷新数据</button>
   <view class="data-plan">
-    <view class="data-plan-title">正式接入校验</view>
-    <view>期号唯一 · 日期合法 · 球号范围正确 · 数据源可追溯 · 失败时保留最后有效数据</view>
+    <view class="data-plan-title">数据说明</view>
+    <view>数据来自阿里云市场接口，云函数已校验期号、日期、号码范围与重复号码。最近更新：{{updatedAt || '尚未成功更新'}}</view>
   </view>
 </view>

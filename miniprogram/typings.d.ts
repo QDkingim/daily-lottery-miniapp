@@ -5,6 +5,10 @@ declare namespace WechatMiniprogram {
 }
 
 declare const wx: {
+  cloud: {
+    init(options: { traceUser: boolean }): void
+    callFunction(options: { name: string; data?: Record<string, unknown> }): Promise<{ result: unknown }>
+  }
   getStorageSync(key: string): unknown
   setStorageSync(key: string, value: unknown): void
   removeStorageSync(key: string): void
@@ -20,3 +24,4 @@ declare const wx: {
 declare function App(options: Record<string, unknown>): void
 declare function Page(options: Record<string, unknown>): void
 declare function Component(options: Record<string, unknown>): void
+declare function require(path: string): unknown

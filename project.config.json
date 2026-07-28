@@ -1,13 +1,32 @@
 {
-  "description": "每日开奖签 - 大乐透与双色球选号工具",
-  "miniprogramRoot": "miniprogram/",
-  "compileType": "miniprogram",
-  "setting": {
-    "useCompilerPlugins": ["typescript"],
-    "es6": true,
-    "minified": true,
-    "enhance": true
-  },
-  "appid": "touristappid",
-  "projectname": "daily-lottery-miniapp"
+    "description": "每日开奖签 - 大乐透与双色球选号工具",
+    "miniprogramRoot": "miniprogram/",
+    "cloudfunctionRoot": "cloudfunctions/",
+    "compileType": "miniprogram",
+    "setting": {
+        "useCompilerPlugins": [
+            "typescript"
+        ],
+        "es6": true,
+        "minified": true,
+        "enhance": true,
+        "babelSetting": {
+            "ignore": [],
+            "disablePlugins": [],
+            "outputPath": ""
+        }
+    },
+    "appid": "wxaa49c9acf91a53e1",
+    "projectname": "daily-lottery-miniapp",
+    "libVersion": "3.17.0",
+    "srcMiniprogramRoot": "miniprogram/",
+    "packOptions": {
+        "ignore": [],
+        "include": []
+    },
+    "condition": {},
+    "editorSetting": {
+        "tabIndent": "insertSpaces",
+        "tabSize": 4
+    }
 }

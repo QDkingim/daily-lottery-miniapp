@@ -1,5 +1,5 @@
 import assert from "node:assert/strict"
-import { createDemoWeights, generatePick, sampleWeighted } from "../miniprogram/utils/lottery.ts"
+import { generatePick, sampleWeighted } from "../miniprogram/utils/lottery.ts"
 
 const rules = {
   ssq: { frontMax: 33, frontCount: 6, backMax: 16, backCount: 1 },
@@ -7,10 +7,14 @@ const rules = {
 }
 
 for (const lottery of ["ssq", "dlt"]) {
+  const rule = rules[lottery]
+  const weights = {
+    front: makeWeights(rule.frontMax),
+    back: makeWeights(rule.backMax)
+  }
   for (const mode of ["random", "hot", "cold", "balanced"]) {
     for (let index = 0; index < 500; index += 1) {
-      const pick = generatePick(lottery, mode)
-      const rule = rules[lottery]
+      const pick = generatePick(lottery, mode, weights)
       assert.equal(pick.front.length, rule.frontCount)
       assert.equal(pick.back.length, rule.backCount)
       assert.equal(new Set(pick.front).size, rule.frontCount)
@@ -21,7 +25,19 @@ for (const lottery of ["ssq", "dlt"]) {
   }
 }
 
-const weights = createDemoWeights(33)
+function makeWeights(max) {
+  return Array.from({ length: max }, (_, index) => {
+    const score = index / Math.max(max - 1, 1)
+    return {
+      number: index + 1,
+      category: score >= 0.75 ? "热" : score <= 0.25 ? "冷" : "温",
+      hotWeight: 1 + score * 2,
+      coldWeight: 3 - score * 2
+    }
+  })
+}
+
+const weights = makeWeights(33)
 const hotCounts = new Map()
 const coldCounts = new Map()
 for (let index = 0; index < 10000; index += 1) {

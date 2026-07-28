@@ -49,19 +49,6 @@ export function isDrawDay(type: LotteryType, date = new Date()): boolean {
   return LOTTERIES[type].drawDays.includes(date.getDay())
 }
 
-export function createDemoWeights(max: number): NumberWeight[] {
-  return range(max).map((number) => {
-    const score = ((number * 17 + max * 3) % 23) / 22
-    const category = score >= 0.68 ? "热" : score <= 0.32 ? "冷" : "温"
-    return {
-      number,
-      category,
-      hotWeight: 1 + score * 2,
-      coldWeight: 3 - score * 2
-    }
-  })
-}
-
 export function sampleUniform(max: number, count: number, random = Math.random): number[] {
   const pool = range(max)
   for (let index = pool.length - 1; index > 0; index -= 1) {
@@ -116,18 +103,23 @@ function sampleBalanced(items: NumberWeight[], count: number, random = Math.rand
   return selected.sort((a, b) => a - b)
 }
 
-function pickArea(max: number, count: number, mode: PickMode, random = Math.random): number[] {
+function pickArea(max: number, count: number, mode: PickMode, weights?: NumberWeight[], random = Math.random): number[] {
   if (mode === "random") return sampleUniform(max, count, random)
-  const weights = createDemoWeights(max)
+  if (!weights || weights.length !== max) throw new Error("历史统计数据尚未加载")
   if (mode === "balanced") return sampleBalanced(weights, count, random)
   return sampleWeighted(weights, count, mode, random)
 }
 
-export function generatePick(type: LotteryType, mode: PickMode, random = Math.random): LotteryPick {
+export function generatePick(
+  type: LotteryType,
+  mode: PickMode,
+  weights?: { front: NumberWeight[]; back: NumberWeight[] },
+  random = Math.random
+): LotteryPick {
   const config = LOTTERIES[type]
   return {
-    front: pickArea(config.frontMax, config.frontCount, mode, random),
-    back: pickArea(config.backMax, config.backCount, mode, random)
+    front: pickArea(config.frontMax, config.frontCount, mode, weights?.front, random),
+    back: pickArea(config.backMax, config.backCount, mode, weights?.back, random)
   }
 }
 

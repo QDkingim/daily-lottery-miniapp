@@ -35,7 +35,7 @@
       <button class="chip {{mode === item.key ? 'chip--active' : ''}}" wx:for="{{modes}}" wx:key="key" data-mode="{{item.key}}" bindtap="selectMode">{{item.name}}</button>
     </view>
   </scroll-view>
-  <view class="demo-tip" wx:if="{{isDemoWeight}}">当前使用演示统计权重；接入正式开奖接口后自动替换。</view>
+  <view class="demo-tip">{{statsStatus}}</view>
 
   <view class="action-row">
     <view class="count-selector">

@@ -1,4 +1,5 @@
-import { formatNumber, generatePick, getTodayLottery, isDrawDay, LOTTERIES, LotteryType, PickMode } from "../../utils/lottery"
+import { buildWeights, fetchDraws } from "../../utils/draws"
+import { formatNumber, generatePick, getTodayLottery, isDrawDay, LOTTERIES, LotteryType, NumberWeight, PickMode } from "../../utils/lottery"
 import { addRecords, PickRecord, toggleFavorite } from "../../utils/storage"
 
 const MODE_NAMES: Record<PickMode, string> = {
@@ -21,8 +22,11 @@ Page({
     countOptions: [1, 3, 5],
     pickCount: 1,
     picks: [] as PickRecord[],
-    isDemoWeight: false
+    statsReady: false,
+    statsStatus: "正在加载最近50期统计…"
   },
+
+  weights: {} as Partial<Record<LotteryType, { front: NumberWeight[]; back: NumberWeight[] }>>,
 
   onLoad() {
     const now = new Date()
@@ -34,6 +38,23 @@ Page({
       dateText: `${now.getMonth() + 1}月${now.getDate()}日 星期${"日一二三四五六"[now.getDay()]}`
     })
     this.generate()
+    this.loadStats()
+  },
+
+  async loadStats() {
+    try {
+      const draws = await fetchDraws()
+      ;(["ssq", "dlt"] as LotteryType[]).forEach((lottery) => {
+        const config = LOTTERIES[lottery]
+        this.weights[lottery] = {
+          front: buildWeights(draws[lottery], "front", config.frontMax),
+          back: buildWeights(draws[lottery], "back", config.backMax)
+        }
+      })
+      this.setData({ statsReady: true, statsStatus: "冷热分类基于最近50期真实开奖统计" })
+    } catch (error) {
+      this.setData({ statsReady: false, statsStatus: error instanceof Error ? error.message : "历史统计加载失败" })
+    }
   },
 
   switchLottery(event: WechatMiniprogram.TouchEvent) {
@@ -44,7 +65,11 @@ Page({
 
   selectMode(event: WechatMiniprogram.TouchEvent) {
     const mode = event.currentTarget.dataset.mode as PickMode
-    this.setData({ mode, isDemoWeight: mode !== "random" })
+    if (mode !== "random" && !this.data.statsReady) {
+      wx.showToast({ title: "历史统计尚未加载", icon: "none" })
+      return
+    }
+    this.setData({ mode })
     this.generate()
   },
 
@@ -57,7 +82,7 @@ Page({
     const { lottery, lotteryName, mode, pickCount } = this.data
     const now = new Date()
     const picks: PickRecord[] = Array.from({ length: pickCount }, (_, index) => {
-      const pick = generatePick(lottery, mode)
+      const pick = generatePick(lottery, mode, this.weights[lottery])
       return {
         ...pick,
         id: `${now.getTime()}-${index}`,
