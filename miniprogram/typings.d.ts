@@ -12,6 +12,7 @@ declare const wx: {
   getStorageSync(key: string): unknown
   setStorageSync(key: string, value: unknown): void
   removeStorageSync(key: string): void
+  setClipboardData(options: { data: string; success?(): void; fail?(): void }): void
   showToast(options: { title: string; icon: string }): void
   showModal(options: {
     title: string

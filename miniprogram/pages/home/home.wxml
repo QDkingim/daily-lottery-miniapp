@@ -18,15 +18,21 @@
         <view class="eyebrow">DAILY PICK · {{lotteryName}}</view>
         <view class="ticket-title">{{mode === 'random' ? '随机选号' : '历史统计选号'}}</view>
       </view>
-      <view class="ticket-count">{{pickCount}} 注</view>
+      <view class="ticket-count">{{picks.length}} 注</view>
     </view>
     <view class="perforation"></view>
     <view class="pick-row" wx:for="{{picks}}" wx:key="id">
       <view class="pick-index">{{index + 1}}</view>
-      <number-balls front="{{item.frontText}}" back="{{item.backText}}" compact="{{pickCount > 1}}" />
+      <number-balls front="{{item.frontText}}" back="{{item.backText}}" compact="{{picks.length > 1}}" />
       <button class="favorite {{item.favorite ? 'favorite--on' : ''}}" data-id="{{item.id}}" bindtap="favorite" aria-label="收藏本注">{{item.favorite ? '★' : '☆'}}</button>
     </view>
-    <view class="ticket-foot">号码生成于本机 · 不代表未来开奖结果</view>
+    <view class="ticket-foot">
+      <view class="ticket-note">号码生成于本机 · 不代表未来开奖结果</view>
+      <button class="copy-button" bindtap="copyPicks" aria-label="复制本组号码">
+        <text class="copy-icon">⧉</text>
+        <text>复制本组</text>
+      </button>
+    </view>
   </view>
 
   <view class="control-label">选号方式</view>
@@ -37,11 +43,26 @@
   </scroll-view>
   <view class="demo-tip">{{statsStatus}}</view>
 
-  <view class="action-row">
-    <view class="count-selector">
-      <button class="count-option {{pickCount === item ? 'count-option--active' : ''}}" wx:for="{{countOptions}}" wx:key="*this" data-count="{{item}}" bindtap="selectCount">{{item}}注</button>
+  <view class="quantity-section">
+    <view class="quantity-row">
+      <view>
+        <view class="control-label quantity-label">生成数量</view>
+        <view class="quantity-hint">每次最多生成 10 注</view>
+      </view>
+      <view class="stepper">
+        <button class="stepper-button" data-delta="-1" bindtap="adjustCount" disabled="{{pickCount <= 1}}" aria-label="减少一注">
+          <text class="stepper-symbol">−</text>
+        </button>
+        <view class="stepper-value">
+          <text class="stepper-number">{{pickCount}}</text>
+          <text class="stepper-unit">注</text>
+        </view>
+        <button class="stepper-button" data-delta="1" bindtap="adjustCount" disabled="{{pickCount >= 10}}" aria-label="增加一注">
+          <text class="stepper-symbol">＋</text>
+        </button>
+      </view>
     </view>
-    <button class="generate" bindtap="generate">换一组</button>
+    <button class="generate" bindtap="generate">生成 {{pickCount}} 注</button>
   </view>
 
   <view class="notice">

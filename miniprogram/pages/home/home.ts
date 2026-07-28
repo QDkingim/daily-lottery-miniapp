@@ -6,6 +6,9 @@ const MODE_NAMES: Record<PickMode, string> = {
   random: "完全随机", hot: "热号优先", cold: "冷号优先", balanced: "冷热均衡"
 }
 
+const MIN_PICK_COUNT = 1
+const MAX_PICK_COUNT = 10
+
 Page({
   data: {
     lottery: "ssq" as LotteryType,
@@ -19,7 +22,6 @@ Page({
       { key: "balanced", name: "冷热均衡" }
     ],
     mode: "random" as PickMode,
-    countOptions: [1, 3, 5],
     pickCount: 1,
     picks: [] as PickRecord[],
     statsReady: false,
@@ -35,7 +37,8 @@ Page({
       lottery,
       lotteryName: LOTTERIES[lottery].name,
       drawStatus: isDrawDay(lottery, now) ? "今日开奖" : "可提前选号",
-      dateText: `${now.getMonth() + 1}月${now.getDate()}日 星期${"日一二三四五六"[now.getDay()]}`
+      dateText: `${now.getMonth() + 1}月${now.getDate()}日 星期${"日一二三四五六"[now.getDay()]}`,
+      pickCount: MIN_PICK_COUNT
     })
     this.generate()
     this.loadStats()
@@ -60,7 +63,7 @@ Page({
   switchLottery(event: WechatMiniprogram.TouchEvent) {
     const lottery = event.currentTarget.dataset.lottery as LotteryType
     this.setData({ lottery, lotteryName: LOTTERIES[lottery].name, drawStatus: isDrawDay(lottery) ? "今日开奖" : "非开奖日" })
-    this.generate()
+    this.generate(1)
   },
 
   selectMode(event: WechatMiniprogram.TouchEvent) {
@@ -70,16 +73,19 @@ Page({
       return
     }
     this.setData({ mode })
-    this.generate()
+    this.generate(1)
   },
 
-  selectCount(event: WechatMiniprogram.TouchEvent) {
-    this.setData({ pickCount: Number(event.currentTarget.dataset.count) })
-    this.generate()
+  adjustCount(event: WechatMiniprogram.TouchEvent) {
+    const delta = Number(event.currentTarget.dataset.delta)
+    const pickCount = Math.min(Math.max(this.data.pickCount + delta, MIN_PICK_COUNT), MAX_PICK_COUNT)
+    if (pickCount === this.data.pickCount) return
+    this.setData({ pickCount })
   },
 
-  generate() {
-    const { lottery, lotteryName, mode, pickCount } = this.data
+  generate(count?: number | WechatMiniprogram.TouchEvent) {
+    const { lottery, lotteryName, mode } = this.data
+    const pickCount = typeof count === "number" ? count : this.data.pickCount
     const now = new Date()
     const picks: PickRecord[] = Array.from({ length: pickCount }, (_, index) => {
       const pick = generatePick(lottery, mode, this.weights[lottery])
@@ -105,5 +111,26 @@ Page({
     const favorite = toggleFavorite(id)
     this.setData({ picks: this.data.picks.map((pick) => pick.id === id ? { ...pick, favorite } : pick) })
     wx.showToast({ title: favorite ? "已收藏" : "已取消", icon: "none" })
+  },
+
+  copyPicks() {
+    if (!this.data.picks.length) {
+      wx.showToast({ title: "暂无可复制号码", icon: "none" })
+      return
+    }
+    const lines = this.data.picks.map((pick, index) => {
+      const front = pick.frontText.join(" ")
+      const back = pick.backText.join(" ")
+      return `${index + 1}. ${front} + ${back}`
+    })
+    const text = [
+      `${this.data.lotteryName} · ${MODE_NAMES[this.data.mode]} · ${this.data.picks.length}注`,
+      ...lines
+    ].join("\n")
+
+    wx.setClipboardData({
+      data: text,
+      success: () => wx.showToast({ title: "本组号码已复制", icon: "success" })
+    })
   }
 })
