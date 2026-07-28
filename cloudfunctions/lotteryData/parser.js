@@ -12,7 +12,8 @@ function normalizeType(type) {
 function parseOpenCode(type, openCode) {
   const lottery = normalizeType(type)
   const rule = RULES[lottery]
-  const values = String(openCode || "").match(/\d+/g)?.map(Number) || []
+  const matches = String(openCode || "").match(/\d+/g)
+  const values = matches ? matches.map(Number) : []
 
   if (values.length !== rule.frontCount + rule.backCount) {
     throw new Error(`${rule.name}开奖号码数量不正确`)
@@ -56,8 +57,8 @@ function normalizeItem(type, item) {
 }
 
 function normalizeHistory(type, response) {
-  if (response?.code !== 200 || !Array.isArray(response?.data?.items)) {
-    throw new Error(response?.msg || "历史开奖接口返回异常")
+  if (!response || response.code !== 200 || !response.data || !Array.isArray(response.data.items)) {
+    throw new Error((response && response.msg) || "历史开奖接口返回异常")
   }
   return response.data.items.map((item) => normalizeItem(type, item))
 }

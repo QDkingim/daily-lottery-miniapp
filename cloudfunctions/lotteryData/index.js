@@ -1,5 +1,6 @@
 const cloud = require("wx-server-sdk")
 const https = require("https")
+const querystring = require("querystring")
 const { RULES, normalizeHistory, normalizeType } = require("./parser")
 
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV })
@@ -8,17 +9,17 @@ const db = cloud.database()
 const COLLECTION = "lottery_draws"
 const BASE_URL = "https://jmcpcx.market.alicloudapi.com"
 
-function postJson(path, body) {
+function postForm(path, body) {
   const appCode = process.env.ALIYUN_LOTTERY_APPCODE
   if (!appCode) return Promise.reject(new Error("云函数未配置 ALIYUN_LOTTERY_APPCODE"))
 
-  const payload = JSON.stringify(body)
+  const payload = querystring.stringify(body)
   return new Promise((resolve, reject) => {
     const request = https.request(`${BASE_URL}${path}`, {
       method: "POST",
       headers: {
         Authorization: `APPCODE ${appCode}`,
-        "Content-Type": "application/json; charset=utf-8",
+        "Content-Type": "application/x-www-form-urlencoded; charset=utf-8",
         "Content-Length": Buffer.byteLength(payload)
       },
       timeout: 10000
@@ -28,7 +29,8 @@ function postJson(path, body) {
       response.on("data", (chunk) => { raw += chunk })
       response.on("end", () => {
         if (response.statusCode < 200 || response.statusCode >= 300) {
-          reject(new Error(`上游接口 HTTP ${response.statusCode}`))
+          const detail = raw.replace(/\s+/g, " ").slice(0, 200)
+          reject(new Error(`上游接口 HTTP ${response.statusCode}${detail ? `：${detail}` : ""}`))
           return
         }
         try { resolve(JSON.parse(raw)) } catch { reject(new Error("上游接口返回了无效 JSON")) }
@@ -43,7 +45,7 @@ function postJson(path, body) {
 
 async function fetchHistory(type) {
   const lottery = normalizeType(type)
-  const response = await postJson("/lottery/winning/numbers/his", {
+  const response = await postForm("/lottery/winning/numbers/his", {
     type: RULES[lottery].providerType,
     count: 50
   })
@@ -79,9 +81,9 @@ async function loadLottery(type, refresh) {
 
 exports.main = async (event) => {
   try {
-    const action = event?.action || "list"
+    const action = (event && event.action) || "list"
     const refresh = action === "refresh"
-    const requested = event?.lottery
+    const requested = event && event.lottery
     const lotteries = requested ? [normalizeType(requested)] : ["ssq", "dlt"]
     const entries = await Promise.all(lotteries.map(async (lottery) => [lottery, await loadLottery(lottery, refresh)]))
     return { ok: true, data: Object.fromEntries(entries), updatedAt: new Date().toISOString() }

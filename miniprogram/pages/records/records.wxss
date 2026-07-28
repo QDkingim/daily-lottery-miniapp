@@ -1,15 +1,15 @@
 .records-head { display: flex; align-items: center; justify-content: space-between; padding: 20rpx 4rpx 26rpx; }
 .kicker { color: var(--seal); font-size: 20rpx; font-weight: 700; letter-spacing: 4rpx; }
 .headline { margin-top: 8rpx; font-family: "STKaiti", "KaiTi", serif; font-size: 52rpx; font-weight: 700; }
-.filter { margin: 0; height: 64rpx; padding: 0 20rpx; border: 1rpx solid var(--line); border-radius: 32rpx; background: transparent; color: var(--muted); font-size: 22rpx; line-height: 62rpx; }
+.filter { flex: none; min-width: 132rpx; height: 64rpx; padding: 0 20rpx; border: 1rpx solid var(--line); border-radius: 32rpx; background: transparent; color: var(--muted); font-size: 22rpx; white-space: nowrap; }
 .filter--active { border-color: var(--seal); color: var(--seal); }
 .privacy { margin-bottom: 22rpx; padding: 18rpx 22rpx; background: rgba(255,255,255,.45); color: var(--muted); font-size: 21rpx; line-height: 1.55; }
 .record { margin-bottom: 16rpx; padding: 24rpx; border: 1rpx solid var(--line); border-radius: 8rpx; background: var(--paper-light); }
-.record-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20rpx; }
+.record-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8rpx 18rpx; margin-bottom: 20rpx; }
 .record-name { font-size: 28rpx; font-weight: 800; }
 .mode { margin-left: 12rpx; color: var(--muted); font-size: 20rpx; }
-.time { color: #9a9388; font-size: 20rpx; }
+.time { flex: none; color: #9a9388; font-size: 20rpx; }
 .record-body { display: flex; align-items: center; justify-content: space-between; gap: 12rpx; }
-.star { flex: none; width: 52rpx; height: 56rpx; padding: 0; background: transparent; color: #aaa398; font-size: 36rpx; line-height: 56rpx; }
+.star { flex: none; width: 52rpx; height: 56rpx; background: transparent; color: #aaa398; font-size: 36rpx; }
 .star--on { color: #d09a28; }
-.clear { margin-top: 34rpx; background: transparent; color: var(--seal); font-size: 24rpx; }
+.clear { margin: 34rpx auto 0; padding: 16rpx 28rpx; background: transparent; color: var(--seal); font-size: 24rpx; }

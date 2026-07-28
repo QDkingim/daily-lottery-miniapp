@@ -7,9 +7,9 @@
 .result-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 26rpx; }
 .lottery-name { font-size: 34rpx; font-weight: 800; }
 .issue { margin-top: 7rpx; color: var(--muted); font-size: 21rpx; }
-.demo-stamp { padding: 6rpx 10rpx; border: 2rpx solid var(--seal); color: var(--seal); font-size: 18rpx; font-weight: 800; transform: rotate(3deg); }
+.demo-stamp { min-width: 70rpx; min-height: 42rpx; display: flex; align-items: center; justify-content: center; padding: 5rpx 10rpx; border: 2rpx solid var(--seal); color: var(--seal); font-size: 18rpx; font-weight: 800; line-height: 1; text-align: center; transform: rotate(3deg); }
 .result-note { margin-top: 22rpx; padding-top: 18rpx; border-top: 1rpx solid #eee8dc; color: var(--seal); font-size: 21rpx; }
 .data-plan { margin-top: 36rpx; padding: 26rpx; border-top: 1rpx solid var(--line); color: var(--muted); font-size: 22rpx; line-height: 1.7; }
 .data-plan-title { margin-bottom: 8rpx; color: var(--ink); font-weight: 700; }
 .loading { padding: 70rpx 20rpx; text-align: center; color: var(--muted); }
-.refresh { margin: 30rpx auto 0; width: 220rpx; height: 70rpx; border: 1rpx solid var(--line); border-radius: 35rpx; background: transparent; color: var(--ink); font-size: 24rpx; line-height: 68rpx; }
+.refresh { margin: 30rpx auto 0; width: 220rpx; height: 70rpx; border: 1rpx solid var(--line); border-radius: 35rpx; background: transparent; color: var(--ink); font-size: 24rpx; }

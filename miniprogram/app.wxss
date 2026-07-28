@@ -12,6 +12,22 @@ page {
   font-size: 28rpx;
 }
 
+view,
+button,
+scroll-view {
+  box-sizing: border-box;
+}
+
+button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  line-height: 1.2;
+}
+
 button::after { border: 0; }
 
 .page-shell { padding: 32rpx 28rpx 56rpx; }
