@@ -1,0 +1,27 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/results/results",
+    "pages/records/records"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#F4EFE4",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "每日开奖签",
+    "backgroundColor": "#F4EFE4",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#77736B",
+    "selectedColor": "#C8322B",
+    "backgroundColor": "#FFFDF8",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/home/home", "text": "今日选号" },
+      { "pagePath": "pages/results/results", "text": "开奖结果" },
+      { "pagePath": "pages/records/records", "text": "我的记录" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

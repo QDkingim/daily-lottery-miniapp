@@ -1,0 +1,4 @@
+{
+  "navigationBarTitleText": "今日选号",
+  "usingComponents": { "number-balls": "/components/number-balls/number-balls" }
+}

@@ -1,0 +1,25 @@
+<view class="page-shell">
+  <view class="records-head">
+    <view>
+      <view class="kicker">LOCAL ARCHIVE</view>
+      <view class="headline">我的记录</view>
+    </view>
+    <button class="filter {{favoritesOnly ? 'filter--active' : ''}}" bindtap="toggleFilter">{{favoritesOnly ? '查看全部' : '只看收藏'}}</button>
+  </view>
+
+  <view class="privacy">记录仅保存在当前设备，清除微信数据或更换设备后不会同步。</view>
+
+  <view class="record" wx:for="{{records}}" wx:key="id">
+    <view class="record-meta">
+      <view><text class="record-name">{{item.lotteryName}}</text><text class="mode">{{item.modeName}}</text></view>
+      <view class="time">{{item.createdAt}}</view>
+    </view>
+    <view class="record-body">
+      <number-balls front="{{item.frontText}}" back="{{item.backText}}" compact />
+      <button class="star {{item.favorite ? 'star--on' : ''}}" data-id="{{item.id}}" bindtap="favorite">{{item.favorite ? '★' : '☆'}}</button>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{!records.length}}">{{favoritesOnly ? '还没有收藏号码' : '生成号码后会自动保存在这里'}}</view>
+  <button class="clear" wx:if="{{records.length && !favoritesOnly}}" bindtap="clearAll">清空记录</button>
+</view>

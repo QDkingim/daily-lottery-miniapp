@@ -1,0 +1,13 @@
+{
+  "description": "每日开奖签 - 大乐透与双色球选号工具",
+  "miniprogramRoot": "miniprogram/",
+  "compileType": "miniprogram",
+  "setting": {
+    "useCompilerPlugins": ["typescript"],
+    "es6": true,
+    "minified": true,
+    "enhance": true
+  },
+  "appid": "touristappid",
+  "projectname": "daily-lottery-miniapp"
+}

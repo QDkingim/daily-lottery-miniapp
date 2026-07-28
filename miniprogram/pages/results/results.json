@@ -1,0 +1,4 @@
+{
+  "navigationBarTitleText": "开奖结果",
+  "usingComponents": { "number-balls": "/components/number-balls/number-balls" }
+}

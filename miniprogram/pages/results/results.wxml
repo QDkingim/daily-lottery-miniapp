@@ -1,0 +1,23 @@
+<view class="page-shell">
+  <view class="page-head">
+    <view class="kicker">DRAW ARCHIVE</view>
+    <view class="headline">开奖结果</view>
+    <view class="intro">正式数据接口接入前，本页只展示带标识的演示内容。</view>
+  </view>
+  <view class="warning">演示模式 · 请勿据此核对实际彩票</view>
+  <view class="result-card" wx:for="{{draws}}" wx:key="lottery">
+    <view class="result-top">
+      <view>
+        <view class="lottery-name">{{item.lotteryName}}</view>
+        <view class="issue">{{item.issue}} · {{item.drawDate}}</view>
+      </view>
+      <view class="demo-stamp">DEMO</view>
+    </view>
+    <number-balls front="{{item.frontText}}" back="{{item.backText}}" compact />
+    <view class="result-note">{{item.note}}</view>
+  </view>
+  <view class="data-plan">
+    <view class="data-plan-title">正式接入校验</view>
+    <view>期号唯一 · 日期合法 · 球号范围正确 · 数据源可追溯 · 失败时保留最后有效数据</view>
+  </view>
+</view>

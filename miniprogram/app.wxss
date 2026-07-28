@@ -1,0 +1,20 @@
+page {
+  --paper: #f4efe4;
+  --paper-light: #fffdf8;
+  --ink: #25231f;
+  --muted: #77736b;
+  --seal: #c8322b;
+  --blue: #246eaa;
+  --line: #ded6c7;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+  font-size: 28rpx;
+}
+
+button::after { border: 0; }
+
+.page-shell { padding: 32rpx 28rpx 56rpx; }
+.section-title { margin: 44rpx 4rpx 20rpx; font-size: 32rpx; font-weight: 700; }
+.muted { color: var(--muted); }
+.empty { padding: 80rpx 32rpx; text-align: center; color: var(--muted); }
