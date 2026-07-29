@@ -14,9 +14,9 @@
       <view><text class="record-name">{{item.lotteryName}}</text><text class="mode">{{item.modeName}}</text></view>
       <view class="time">{{item.createdAt}}</view>
     </view>
-    <view class="record-body">
-      <number-balls front="{{item.frontText}}" back="{{item.backText}}" compact />
-      <button class="star {{item.favorite ? 'star--on' : ''}}" data-id="{{item.id}}" bindtap="favorite">{{item.favorite ? '★' : '☆'}}</button>
+    <view class="record-body" wx:for="{{item.picks}}" wx:for-item="pick" wx:key="id">
+      <number-balls front="{{pick.frontText}}" back="{{pick.backText}}" compact />
+      <button class="star {{pick.favorite ? 'star--on' : ''}}" data-id="{{pick.id}}" bindtap="favorite">{{pick.favorite ? '★' : '☆'}}</button>
     </view>
   </view>
 

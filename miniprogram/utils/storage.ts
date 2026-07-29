@@ -2,6 +2,7 @@ import { LotteryPick, LotteryType, PickMode } from "./lottery"
 
 export interface PickRecord extends LotteryPick {
   id: string
+  batchId?: string
   lottery: LotteryType
   lotteryName: string
   mode: PickMode

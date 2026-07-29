@@ -10,6 +10,7 @@
 .mode { margin-left: 12rpx; color: var(--muted); font-size: 20rpx; }
 .time { flex: none; color: #9a9388; font-size: 20rpx; }
 .record-body { display: flex; align-items: center; justify-content: space-between; gap: 12rpx; }
+.record-body + .record-body { margin-top: 16rpx; padding-top: 16rpx; border-top: 1rpx dashed var(--line); }
 .star { flex: none; width: 52rpx; height: 56rpx; background: transparent; color: #aaa398; font-size: 36rpx; }
 .star--on { color: #d09a28; }
 .clear { margin: 34rpx auto 0; padding: 16rpx 28rpx; background: transparent; color: var(--seal); font-size: 24rpx; }

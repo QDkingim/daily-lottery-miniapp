@@ -87,11 +87,13 @@ Page({
     const { lottery, lotteryName, mode } = this.data
     const pickCount = typeof count === "number" ? count : this.data.pickCount
     const now = new Date()
+    const batchId = String(now.getTime())
     const picks: PickRecord[] = Array.from({ length: pickCount }, (_, index) => {
       const pick = generatePick(lottery, mode, this.weights[lottery])
       return {
         ...pick,
         id: `${now.getTime()}-${index}`,
+        batchId,
         lottery,
         lotteryName,
         mode,
@@ -118,15 +120,12 @@ Page({
       wx.showToast({ title: "暂无可复制号码", icon: "none" })
       return
     }
-    const lines = this.data.picks.map((pick, index) => {
+    const lines = this.data.picks.map((pick) => {
       const front = pick.frontText.join(" ")
       const back = pick.backText.join(" ")
-      return `${index + 1}. ${front} + ${back}`
+      return `${front} + ${back}`
     })
-    const text = [
-      `${this.data.lotteryName} · ${MODE_NAMES[this.data.mode]} · ${this.data.picks.length}注`,
-      ...lines
-    ].join("\n")
+    const text = lines.join("\n")
 
     wx.setClipboardData({
       data: text,
