@@ -27,10 +27,11 @@
         <view class="pick-mode">{{item.modeName}}</view>
         <number-balls front="{{item.frontText}}" back="{{item.backText}}" compact="{{picks.length > 1}}" />
       </view>
-      <button class="favorite {{item.favorite ? 'favorite--on' : ''}}" data-id="{{item.id}}" bindtap="favorite" aria-label="收藏本注">{{item.favorite ? '★' : '☆'}}</button>
+      <button wx:if="{{!isPreview}}" class="favorite {{item.favorite ? 'favorite--on' : ''}}" data-id="{{item.id}}" bindtap="favorite" aria-label="收藏本注">{{item.favorite ? '★' : '☆'}}</button>
+      <view wx:else class="favorite-placeholder"></view>
     </view>
     <view class="ticket-foot">
-      <view class="ticket-note">号码生成于本机 · 不代表未来开奖结果</view>
+      <view class="ticket-note">{{isPreview ? '预览号码 · 点击生成后保存记录' : '号码已保存至我的记录'}} · 不代表未来开奖结果</view>
       <button class="copy-button" bindtap="copyPicks" aria-label="复制本组号码">
         <text class="copy-icon">⧉</text>
         <text>复制本组</text>

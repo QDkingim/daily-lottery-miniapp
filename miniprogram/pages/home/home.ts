@@ -24,6 +24,7 @@ Page({
     selectedModes: ["random"] as PickMode[],
     pickCount: 1,
     picks: [] as PickRecord[],
+    isPreview: true,
     statsReady: false,
     statsStatus: "正在加载最近50期统计…"
   },
@@ -40,7 +41,7 @@ Page({
       dateText: `${now.getMonth() + 1}月${now.getDate()}日 星期${"日一二三四五六"[now.getDay()]}`,
       pickCount: MIN_PICK_COUNT
     })
-    this.generate()
+    this.generatePreview()
     this.loadStats()
   },
 
@@ -63,7 +64,7 @@ Page({
   switchLottery(event: WechatMiniprogram.TouchEvent) {
     const lottery = event.currentTarget.dataset.lottery as LotteryType
     this.setData({ lottery, lotteryName: LOTTERIES[lottery].name, drawStatus: isDrawDay(lottery) ? "今日开奖" : "非开奖日" })
-    this.generate(1)
+    this.generatePreview()
   },
 
   selectMode(event: WechatMiniprogram.TouchEvent) {
@@ -92,9 +93,16 @@ Page({
     this.setData({ pickCount })
   },
 
-  generate(count?: number | WechatMiniprogram.TouchEvent) {
+  generatePreview() {
+    this.generatePicks(1, false)
+  },
+
+  generate() {
+    this.generatePicks(this.data.pickCount, true)
+  },
+
+  generatePicks(pickCount: number, save: boolean) {
     const { lottery, lotteryName, selectedModes } = this.data
-    const pickCount = typeof count === "number" ? count : this.data.pickCount
     const now = new Date()
     const batchId = String(now.getTime())
     const pickModes = distributePickModes(selectedModes, pickCount)
@@ -114,8 +122,8 @@ Page({
         backText: pick.back.map(formatNumber)
       }
     })
-    addRecords(picks)
-    this.setData({ picks })
+    if (save) addRecords(picks)
+    this.setData({ picks, isPreview: !save })
   },
 
   favorite(event: WechatMiniprogram.TouchEvent) {
