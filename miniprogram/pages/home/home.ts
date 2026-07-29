@@ -1,5 +1,5 @@
 import { buildWeights, fetchDraws } from "../../utils/draws"
-import { formatNumber, generatePick, getTodayLottery, isDrawDay, LOTTERIES, LotteryType, NumberWeight, PickMode } from "../../utils/lottery"
+import { distributePickModes, formatNumber, generatePick, getTodayLottery, isDrawDay, LOTTERIES, LotteryType, NumberWeight, PickMode } from "../../utils/lottery"
 import { addRecords, PickRecord, toggleFavorite } from "../../utils/storage"
 
 const MODE_NAMES: Record<PickMode, string> = {
@@ -16,12 +16,12 @@ Page({
     drawStatus: "",
     dateText: "",
     modes: [
-      { key: "random", name: "完全随机" },
-      { key: "hot", name: "热号优先" },
-      { key: "cold", name: "冷号优先" },
-      { key: "balanced", name: "冷热均衡" }
+      { key: "random", name: "完全随机", selected: true },
+      { key: "hot", name: "热号优先", selected: false },
+      { key: "cold", name: "冷号优先", selected: false },
+      { key: "balanced", name: "冷热均衡", selected: false }
     ],
-    mode: "random" as PickMode,
+    selectedModes: ["random"] as PickMode[],
     pickCount: 1,
     picks: [] as PickRecord[],
     statsReady: false,
@@ -72,8 +72,17 @@ Page({
       wx.showToast({ title: "历史统计尚未加载", icon: "none" })
       return
     }
-    this.setData({ mode })
-    this.generate(1)
+    const selectedModes = this.data.selectedModes.includes(mode)
+      ? this.data.selectedModes.filter((item) => item !== mode)
+      : [...this.data.selectedModes, mode]
+    if (!selectedModes.length) {
+      wx.showToast({ title: "至少保留一种选号方式", icon: "none" })
+      return
+    }
+    this.setData({
+      selectedModes,
+      modes: this.data.modes.map((item) => ({ ...item, selected: selectedModes.includes(item.key as PickMode) }))
+    })
   },
 
   adjustCount(event: WechatMiniprogram.TouchEvent) {
@@ -84,11 +93,12 @@ Page({
   },
 
   generate(count?: number | WechatMiniprogram.TouchEvent) {
-    const { lottery, lotteryName, mode } = this.data
+    const { lottery, lotteryName, selectedModes } = this.data
     const pickCount = typeof count === "number" ? count : this.data.pickCount
     const now = new Date()
     const batchId = String(now.getTime())
-    const picks: PickRecord[] = Array.from({ length: pickCount }, (_, index) => {
+    const pickModes = distributePickModes(selectedModes, pickCount)
+    const picks: PickRecord[] = pickModes.map((mode, index) => {
       const pick = generatePick(lottery, mode, this.weights[lottery])
       return {
         ...pick,

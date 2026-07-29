@@ -123,4 +123,9 @@ export function generatePick(
   }
 }
 
+export function distributePickModes(modes: PickMode[], count: number): PickMode[] {
+  if (!modes.length) throw new Error("至少选择一种选号方式")
+  return Array.from({ length: count }, (_, index) => modes[index % modes.length])
+}
+
 export const formatNumber = (value: number) => value.toString().padStart(2, "0")

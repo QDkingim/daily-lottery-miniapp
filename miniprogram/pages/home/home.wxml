@@ -16,14 +16,17 @@
     <view class="ticket-head">
       <view>
         <view class="eyebrow">DAILY PICK · {{lotteryName}}</view>
-        <view class="ticket-title">{{mode === 'random' ? '随机选号' : '历史统计选号'}}</view>
+        <view class="ticket-title">多策略选号</view>
       </view>
       <view class="ticket-count">{{picks.length}} 注</view>
     </view>
     <view class="perforation"></view>
     <view class="pick-row" wx:for="{{picks}}" wx:key="id">
       <view class="pick-index">{{index + 1}}</view>
-      <number-balls front="{{item.frontText}}" back="{{item.backText}}" compact="{{picks.length > 1}}" />
+      <view class="pick-main">
+        <view class="pick-mode">{{item.modeName}}</view>
+        <number-balls front="{{item.frontText}}" back="{{item.backText}}" compact="{{picks.length > 1}}" />
+      </view>
       <button class="favorite {{item.favorite ? 'favorite--on' : ''}}" data-id="{{item.id}}" bindtap="favorite" aria-label="收藏本注">{{item.favorite ? '★' : '☆'}}</button>
     </view>
     <view class="ticket-foot">
@@ -35,13 +38,15 @@
     </view>
   </view>
 
-  <view class="control-label">选号方式</view>
+  <view class="control-label">选号方式（可多选）</view>
   <scroll-view class="mode-strip" scroll-x enhanced show-scrollbar="{{false}}">
     <view class="mode-list">
-      <button class="chip {{mode === item.key ? 'chip--active' : ''}}" wx:for="{{modes}}" wx:key="key" data-mode="{{item.key}}" bindtap="selectMode">{{item.name}}</button>
+      <button class="chip {{item.selected ? 'chip--active' : ''}}" wx:for="{{modes}}" wx:key="key" data-mode="{{item.key}}" bindtap="selectMode" aria-pressed="{{item.selected}}">
+        <text class="chip-check">{{item.selected ? '✓' : ''}}</text>{{item.name}}
+      </button>
     </view>
   </scroll-view>
-  <view class="demo-tip">{{statsStatus}}</view>
+  <view class="demo-tip">已选 {{selectedModes.length}} 种 · 各方式按顺序轮流生成<br />{{statsStatus}}</view>
 
   <view class="quantity-section">
     <view class="quantity-row">

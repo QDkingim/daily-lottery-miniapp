@@ -15,7 +15,10 @@
       <view class="time">{{item.createdAt}}</view>
     </view>
     <view class="record-body" wx:for="{{item.picks}}" wx:for-item="pick" wx:key="id">
-      <number-balls front="{{pick.frontText}}" back="{{pick.backText}}" compact />
+      <view class="record-pick">
+        <view class="pick-mode">{{pick.modeName}}</view>
+        <number-balls front="{{pick.frontText}}" back="{{pick.backText}}" compact />
+      </view>
       <button class="star {{pick.favorite ? 'star--on' : ''}}" data-id="{{pick.id}}" bindtap="favorite">{{pick.favorite ? '★' : '☆'}}</button>
     </view>
   </view>
