@@ -164,10 +164,26 @@ Page({
       wx.showToast({ title: "暂无可复制号码", icon: "none" })
       return
     }
+    if (this.data.lottery === "pl3") {
+      const copyNames: Record<Pl3Play, string> = { direct: "直选", group3: "组选三", group6: "组选六" }
+      const groups = new Map<string, string[]>()
+      this.data.picks.forEach((pick) => {
+        const name = copyNames[pick.play || "direct"]
+        const numbers = groups.get(name) || []
+        numbers.push(pick.frontText.join(" "))
+        groups.set(name, numbers)
+      })
+      const text = Array.from(groups, ([name, numbers]) => `${name}:\n${numbers.join("\n")}`).join("\n\n")
+      wx.setClipboardData({
+        data: text,
+        success: () => wx.showToast({ title: "本组号码已复制", icon: "success" })
+      })
+      return
+    }
+
     const lines = this.data.picks.map((pick) => {
       const front = pick.frontText.join(" ")
       const back = pick.backText.join(" ")
-      if (pick.lottery === "pl3") return `${pick.playName || "直选"} ${front}`
       return `${front} + ${back}`
     })
     const text = lines.join("\n")
