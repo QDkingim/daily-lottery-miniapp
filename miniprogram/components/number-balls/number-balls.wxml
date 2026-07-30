@@ -1,5 +1,5 @@
 <view class="balls {{compact ? 'balls--compact' : ''}}">
-  <view class="ball ball--front" wx:for="{{front}}" wx:key="*this">{{item}}</view>
+  <view class="ball ball--front" wx:for="{{front}}" wx:key="index">{{item}}</view>
   <view class="divider" wx:if="{{back.length}}"></view>
-  <view class="ball ball--back" wx:for="{{back}}" wx:key="*this">{{item}}</view>
+  <view class="ball ball--back" wx:for="{{back}}" wx:key="index">{{item}}</view>
 </view>

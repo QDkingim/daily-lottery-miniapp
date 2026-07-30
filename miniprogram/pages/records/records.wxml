@@ -16,7 +16,7 @@
     </view>
     <view class="record-body" wx:for="{{item.picks}}" wx:for-item="pick" wx:key="id">
       <view class="record-pick">
-        <view class="pick-mode">{{pick.modeName}}</view>
+        <view class="pick-mode">{{pick.playName ? pick.playName + ' · ' : ''}}{{pick.modeName}}</view>
         <number-balls front="{{pick.frontText}}" back="{{pick.backText}}" compact />
       </view>
       <button class="star {{pick.favorite ? 'star--on' : ''}}" data-id="{{pick.id}}" bindtap="favorite">{{pick.favorite ? '★' : '☆'}}</button>

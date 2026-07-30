@@ -32,7 +32,7 @@ Page({
         groups.push(group)
       }
       group.picks.push(record)
-      group.modeName = Array.from(new Set(group.picks.map((pick) => pick.modeName))).join(" · ")
+      group.modeName = Array.from(new Set(group.picks.map((pick) => `${pick.playName ? `${pick.playName} · ` : ""}${pick.modeName}`))).join(" / ")
     })
 
     this.setData({ records: groups })

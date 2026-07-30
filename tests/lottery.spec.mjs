@@ -53,3 +53,33 @@ assert.ok((hotCounts.get(hottest.number) || 0) > (coldCounts.get(hottest.number)
 assert.ok((coldCounts.get(coldest.number) || 0) > (hotCounts.get(coldest.number) || 0))
 
 console.log("Actual lottery module passed 4,000 invariant checks and weighting checks.")
+
+const pl3Weights = {
+  front: [],
+  back: [],
+  positions: [makeDigitWeights(), makeDigitWeights(), makeDigitWeights()],
+  aggregate: makeDigitWeights()
+}
+
+for (const mode of ["random", "hot", "cold", "balanced"]) {
+  for (let index = 0; index < 500; index += 1) {
+    const direct = generatePick("pl3", mode, pl3Weights, Math.random, "direct").front
+    const group3 = generatePick("pl3", mode, pl3Weights, Math.random, "group3").front
+    const group6 = generatePick("pl3", mode, pl3Weights, Math.random, "group6").front
+    assert.equal(direct.length, 3)
+    assert.ok(direct.every((value) => value >= 0 && value <= 9))
+    assert.equal(new Set(group3).size, 2)
+    assert.equal(new Set(group6).size, 3)
+  }
+}
+
+function makeDigitWeights() {
+  return Array.from({ length: 10 }, (_, number) => ({
+    number,
+    category: number >= 7 ? "热" : number <= 2 ? "冷" : "温",
+    hotWeight: 1 + number / 5,
+    coldWeight: 3 - number / 5
+  }))
+}
+
+console.log("PL3 direct, group3 and group6 invariant checks passed.")

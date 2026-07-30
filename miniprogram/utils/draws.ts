@@ -2,6 +2,8 @@ import { formatNumber, LotteryType, NumberWeight } from "./lottery"
 
 const stats = require("./stats") as {
   buildWeights(draws: DrawResult[], area: "front" | "back", max: number): NumberWeight[]
+  buildPositionWeights(draws: DrawResult[], position: number): NumberWeight[]
+  buildAggregateDigitWeights(draws: DrawResult[]): NumberWeight[]
 }
 
 export interface DrawResult {
@@ -45,14 +47,15 @@ export async function fetchDraws(refresh = false): Promise<Record<LotteryType, D
 
   return {
     ssq: formatDraws(result.data.ssq || []),
-    dlt: formatDraws(result.data.dlt || [])
+    dlt: formatDraws(result.data.dlt || []),
+    pl3: formatDraws(result.data.pl3 || [])
   }
 }
 
 function formatDraws(draws: CloudDraw[]): DrawResult[] {
   return draws.map((draw) => ({
     ...draw,
-    frontText: draw.frontNumbers.map(formatNumber),
+    frontText: draw.frontNumbers.map(draw.lottery === "pl3" ? String : formatNumber),
     backText: draw.backNumbers.map(formatNumber),
     note: "数据来自阿里云市场接口，请以官方开奖结果为准"
   }))
@@ -61,3 +64,6 @@ function formatDraws(draws: CloudDraw[]): DrawResult[] {
 export function buildWeights(draws: DrawResult[], area: "front" | "back", max: number): NumberWeight[] {
   return stats.buildWeights(draws, area, max)
 }
+
+export const buildPositionWeights = (draws: DrawResult[], position: number): NumberWeight[] => stats.buildPositionWeights(draws, position)
+export const buildAggregateDigitWeights = (draws: DrawResult[]): NumberWeight[] => stats.buildAggregateDigitWeights(draws)

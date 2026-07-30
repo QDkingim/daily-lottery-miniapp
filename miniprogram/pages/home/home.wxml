@@ -10,6 +10,17 @@
   <view class="lottery-switch" aria-label="切换彩种">
     <button class="lottery-option {{lottery === 'ssq' ? 'active' : ''}}" data-lottery="ssq" bindtap="switchLottery">双色球</button>
     <button class="lottery-option {{lottery === 'dlt' ? 'active' : ''}}" data-lottery="dlt" bindtap="switchLottery">大乐透</button>
+    <button class="lottery-option {{lottery === 'pl3' ? 'active' : ''}}" data-lottery="pl3" bindtap="switchLottery">排列3</button>
+  </view>
+
+  <view class="play-panel" wx:if="{{lottery === 'pl3'}}">
+    <view class="control-label play-label">排列3玩法</view>
+    <view class="play-options">
+      <button class="play-option {{item.selected ? 'play-option--active' : ''}}" wx:for="{{pl3Plays}}" wx:key="key" data-play="{{item.key}}" bindtap="selectPl3Play">
+        <text class="play-name">{{item.name}}</text>
+        <text class="play-hint">{{item.hint}}</text>
+      </button>
+    </view>
   </view>
 
   <view class="ticket">
@@ -18,13 +29,13 @@
         <view class="eyebrow">DAILY PICK · {{lotteryName}}</view>
         <view class="ticket-title">多策略选号</view>
       </view>
-      <view class="ticket-count">{{picks.length}} 注</view>
+      <view class="ticket-count">{{picks.length}} 注 · {{picks.length * 2}} 元</view>
     </view>
     <view class="perforation"></view>
     <view class="pick-row" wx:for="{{picks}}" wx:key="id">
       <view class="pick-index">{{index + 1}}</view>
       <view class="pick-main">
-        <view class="pick-mode">{{item.modeName}}</view>
+        <view class="pick-mode">{{item.playName ? item.playName + ' · ' : ''}}{{item.modeName}}</view>
         <number-balls front="{{item.frontText}}" back="{{item.backText}}" compact="{{picks.length > 1}}" />
       </view>
       <button wx:if="{{!isPreview}}" class="favorite {{item.favorite ? 'favorite--on' : ''}}" data-id="{{item.id}}" bindtap="favorite" aria-label="收藏本注">{{item.favorite ? '★' : '☆'}}</button>

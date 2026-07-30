@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import stats from "../miniprogram/utils/stats.js"
 
-const { buildWeights } = stats
+const { buildAggregateDigitWeights, buildPositionWeights, buildWeights } = stats
 
 const draws = Array.from({ length: 50 }, (_, index) => ({
   lottery: "ssq",
@@ -23,3 +23,13 @@ assert.ok(weights.find((item) => item.number === 1).hotWeight > weights.find((it
 assert.ok(weights.find((item) => item.number === 33).coldWeight > weights.find((item) => item.number === 1).coldWeight)
 
 console.log("History weight calculation tests passed.")
+
+const pl3Draws = Array.from({ length: 50 }, () => ({ frontNumbers: [0, 5, 9] }))
+const hundreds = buildPositionWeights(pl3Draws, 0)
+const aggregate = buildAggregateDigitWeights(pl3Draws)
+assert.equal(hundreds.length, 10)
+assert.equal(hundreds.find((item) => item.number === 0).category, "热")
+assert.ok(hundreds.find((item) => item.number === 0).hotWeight > hundreds.find((item) => item.number === 1).hotWeight)
+assert.ok(aggregate.find((item) => item.number === 9).hotWeight > aggregate.find((item) => item.number === 1).hotWeight)
+
+console.log("PL3 position and aggregate weight tests passed.")

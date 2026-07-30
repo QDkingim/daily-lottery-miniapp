@@ -14,7 +14,7 @@ Page({
     this.setData({ loading: true, error: "" })
     try {
       const result = await fetchDraws(refresh)
-      const draws = [result.ssq[0], result.dlt[0]].filter(Boolean)
+      const draws = [result.ssq[0], result.dlt[0], result.pl3[0]].filter(Boolean)
       const now = new Date()
       this.setData({
         draws,

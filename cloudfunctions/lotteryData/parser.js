@@ -1,19 +1,23 @@
 const RULES = {
   ssq: { name: "双色球", providerType: "ssq", frontMax: 33, frontCount: 6, backMax: 16, backCount: 1 },
-  dlt: { name: "大乐透", providerType: "cjdlt", frontMax: 35, frontCount: 5, backMax: 12, backCount: 2 }
+  dlt: { name: "大乐透", providerType: "cjdlt", frontMax: 35, frontCount: 5, backMax: 12, backCount: 2 },
+  pl3: { name: "排列3", providerType: "pl3", frontMax: 9, frontCount: 3, backMax: 0, backCount: 0, orderedDigits: true }
 }
 
 function normalizeType(type) {
   if (type === "ssq") return "ssq"
   if (type === "dlt" || type === "cjdlt") return "dlt"
+  if (type === "pl3") return "pl3"
   throw new Error("不支持的彩种")
 }
 
 function parseOpenCode(type, openCode) {
   const lottery = normalizeType(type)
   const rule = RULES[lottery]
-  const matches = String(openCode || "").match(/\d+/g)
-  const values = matches ? matches.map(Number) : []
+  const rawCode = String(openCode || "").trim()
+  const compactDigits = lottery === "pl3" && /^\d{3}$/.test(rawCode) ? rawCode.split("").map(Number) : null
+  const matches = rawCode.match(/\d+/g)
+  const values = compactDigits || (matches ? matches.map(Number) : [])
 
   if (values.length !== rule.frontCount + rule.backCount) {
     throw new Error(`${rule.name}开奖号码数量不正确`)
@@ -21,16 +25,17 @@ function parseOpenCode(type, openCode) {
 
   const frontNumbers = values.slice(0, rule.frontCount)
   const backNumbers = values.slice(rule.frontCount)
-  validateArea(frontNumbers, rule.frontCount, rule.frontMax, `${rule.name}前区`)
+  validateArea(frontNumbers, rule.frontCount, rule.frontMax, `${rule.name}号码`, rule.orderedDigits)
   validateArea(backNumbers, rule.backCount, rule.backMax, `${rule.name}后区`)
   return { frontNumbers, backNumbers }
 }
 
-function validateArea(numbers, count, max, label) {
-  if (numbers.length !== count || new Set(numbers).size !== count) {
+function validateArea(numbers, count, max, label, allowDuplicates = false) {
+  if (numbers.length !== count || (!allowDuplicates && new Set(numbers).size !== count)) {
     throw new Error(`${label}号码数量或重复校验失败`)
   }
-  if (numbers.some((number) => !Number.isInteger(number) || number < 1 || number > max)) {
+  const min = allowDuplicates ? 0 : 1
+  if (numbers.some((number) => !Number.isInteger(number) || number < min || number > max)) {
     throw new Error(`${label}号码范围校验失败`)
   }
 }

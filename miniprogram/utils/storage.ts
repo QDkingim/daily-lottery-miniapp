@@ -1,4 +1,4 @@
-import { LotteryPick, LotteryType, PickMode } from "./lottery"
+import { LotteryPick, LotteryType, PickMode, Pl3Play } from "./lottery"
 
 export interface PickRecord extends LotteryPick {
   id: string
@@ -7,6 +7,8 @@ export interface PickRecord extends LotteryPick {
   lotteryName: string
   mode: PickMode
   modeName: string
+  play?: Pl3Play
+  playName?: string
   createdAt: string
   favorite: boolean
   frontText: string[]

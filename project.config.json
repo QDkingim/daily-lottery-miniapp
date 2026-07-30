@@ -1,5 +1,5 @@
 {
-    "description": "每日开奖签 - 大乐透与双色球选号工具",
+    "description": "每日开奖签 - 大乐透、双色球与排列3选号工具",
     "miniprogramRoot": "miniprogram/",
     "cloudfunctionRoot": "cloudfunctions/",
     "compileType": "miniprogram",

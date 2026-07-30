@@ -1,5 +1,6 @@
-export type LotteryType = "ssq" | "dlt"
+export type LotteryType = "ssq" | "dlt" | "pl3"
 export type PickMode = "random" | "hot" | "cold" | "balanced"
+export type Pl3Play = "direct" | "group3" | "group6"
 
 export interface LotteryConfig {
   key: LotteryType
@@ -11,6 +12,7 @@ export interface LotteryConfig {
   backMax: number
   backCount: number
   drawDays: number[]
+  orderedDigits?: boolean
 }
 
 export interface NumberWeight {
@@ -33,6 +35,11 @@ export const LOTTERIES: Record<LotteryType, LotteryConfig> = {
   dlt: {
     key: "dlt", name: "大乐透", frontLabel: "前区", backLabel: "后区",
     frontMax: 35, frontCount: 5, backMax: 12, backCount: 2, drawDays: [1, 3, 6]
+  },
+  pl3: {
+    key: "pl3", name: "排列3", frontLabel: "百十个位", backLabel: "",
+    frontMax: 9, frontCount: 3, backMax: 0, backCount: 0, drawDays: [0, 1, 2, 3, 4, 5, 6],
+    orderedDigits: true
   }
 }
 
@@ -43,6 +50,51 @@ export function getTodayLottery(date = new Date()): LotteryType {
   if (LOTTERIES.dlt.drawDays.includes(day)) return "dlt"
   if (LOTTERIES.ssq.drawDays.includes(day)) return "ssq"
   return "dlt"
+}
+
+function sampleWeightedDigit(items: NumberWeight[], mode: "hot" | "cold", random = Math.random): number {
+  const weights = items.map((item) => mode === "hot" ? item.hotWeight : item.coldWeight)
+  const total = weights.reduce((sum, value) => sum + value, 0)
+  let cursor = random() * total
+  for (let index = 0; index < items.length; index += 1) {
+    cursor -= weights[index]
+    if (cursor < 0) return items[index].number
+  }
+  return items[items.length - 1].number
+}
+
+function pickDigit(mode: PickMode, weights: NumberWeight[] | undefined, position: number, random = Math.random): number {
+  if (mode === "random" || (mode === "balanced" && position === 1)) return Math.floor(random() * 10)
+  if (!weights || weights.length !== 10) throw new Error("排列3历史统计数据尚未加载")
+  const weightedMode = mode === "balanced" ? (position === 0 ? "hot" : "cold") : mode
+  return sampleWeightedDigit(weights, weightedMode, random)
+}
+
+function generatePl3Pick(
+  mode: PickMode,
+  play: Pl3Play,
+  positions: NumberWeight[][] | undefined,
+  aggregate: NumberWeight[] | undefined,
+  random = Math.random
+): LotteryPick {
+  if (play === "direct") {
+    return { front: [0, 1, 2].map((position) => pickDigit(mode, positions?.[position], position, random)), back: [] }
+  }
+
+  const pickGroupDigit = (selected: number[], position: number) => {
+    const available = Array.from({ length: 10 }, (_, digit) => digit).filter((digit) => !selected.includes(digit))
+    if (mode === "random" || (mode === "balanced" && position === 1)) {
+      return available[Math.floor(random() * available.length)]
+    }
+    if (!aggregate || aggregate.length !== 10) throw new Error("排列3历史统计数据尚未加载")
+    const weightedMode = mode === "balanced" ? (position === 0 ? "hot" : "cold") : mode
+    return sampleWeightedDigit(aggregate.filter((item) => available.includes(item.number)), weightedMode, random)
+  }
+  const first = pickGroupDigit([], 0)
+  const second = pickGroupDigit([first], 1)
+  if (play === "group3") return { front: [first, first, second].sort((a, b) => a - b), back: [] }
+  const third = pickGroupDigit([first, second], 2)
+  return { front: [first, second, third].sort((a, b) => a - b), back: [] }
 }
 
 export function isDrawDay(type: LotteryType, date = new Date()): boolean {
@@ -113,9 +165,11 @@ function pickArea(max: number, count: number, mode: PickMode, weights?: NumberWe
 export function generatePick(
   type: LotteryType,
   mode: PickMode,
-  weights?: { front: NumberWeight[]; back: NumberWeight[] },
-  random = Math.random
+  weights?: { front: NumberWeight[]; back: NumberWeight[]; positions?: NumberWeight[][]; aggregate?: NumberWeight[] },
+  random = Math.random,
+  play: Pl3Play = "direct"
 ): LotteryPick {
+  if (type === "pl3") return generatePl3Pick(mode, play, weights?.positions, weights?.aggregate, random)
   const config = LOTTERIES[type]
   return {
     front: pickArea(config.frontMax, config.frontCount, mode, weights?.front, random),
@@ -129,3 +183,4 @@ export function distributePickModes(modes: PickMode[], count: number): PickMode[
 }
 
 export const formatNumber = (value: number) => value.toString().padStart(2, "0")
+export const formatDigit = (value: number) => String(value)
