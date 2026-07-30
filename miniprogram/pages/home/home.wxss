@@ -2,16 +2,20 @@
 .date { color: var(--muted); font-size: 24rpx; letter-spacing: 2rpx; }
 .title { margin-top: 10rpx; font-family: "STKaiti", "KaiTi", serif; font-size: 48rpx; font-weight: 700; letter-spacing: 2rpx; }
 .seal { flex: none; width: 78rpx; height: 78rpx; display: flex; align-items: center; justify-content: center; padding: 7rpx; border: 3rpx solid var(--seal); color: var(--seal); font-size: 20rpx; font-weight: 700; line-height: 1.2; text-align: center; transform: rotate(3deg); }
-.lottery-switch { display: grid; grid-template-columns: repeat(3, 1fr); margin-bottom: 22rpx; padding: 6rpx; border: 1rpx solid var(--line); border-radius: 16rpx; background: rgba(255,255,255,.38); }
-.lottery-option { width: 100%; height: 70rpx; border-radius: 12rpx; background: transparent; color: var(--muted); font-size: 27rpx; }
-.lottery-option.active { background: var(--ink); color: #fff; font-weight: 700; }
-.play-panel { margin-bottom: 22rpx; }
-.play-label { margin-top: 0; }
-.play-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10rpx; }
-.play-option { min-width: 0; height: 94rpx; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1rpx solid var(--line); border-radius: 12rpx; background: rgba(255,255,255,.45); color: var(--muted); }
-.play-option--active { border-color: var(--seal); background: #fff5f2; color: var(--seal); }
-.play-name { font-size: 25rpx; font-weight: 700; }
-.play-hint { margin-top: 5rpx; font-size: 18rpx; }
+.lottery-switch { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6rpx; margin-bottom: 22rpx; padding: 7rpx; border: 1rpx solid #d8cebd; border-radius: 18rpx; background: #ebe4d7; box-shadow: inset 0 2rpx 5rpx rgba(62,48,29,.06); }
+.lottery-option { min-width: 0; height: 68rpx; display: flex; align-items: center; justify-content: center; border-radius: 12rpx; color: #716b61; font-size: 25rpx; font-weight: 600; letter-spacing: 1rpx; white-space: nowrap; transition: background .15s ease, color .15s ease, box-shadow .15s ease; }
+.lottery-option--hover { background: rgba(255,255,255,.45); }
+.lottery-option.active { background: var(--paper-light); color: var(--ink); font-weight: 800; box-shadow: 0 4rpx 12rpx rgba(62,48,29,.12); }
+.play-panel { margin-bottom: 24rpx; padding: 20rpx; border: 1rpx solid #d8cebc; border-radius: 14rpx; background: var(--paper-light); box-shadow: 0 10rpx 28rpx rgba(62,48,29,.06); }
+.play-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16rpx; }
+.play-label { font-size: 23rpx; font-weight: 800; letter-spacing: 1rpx; }
+.play-price { color: #948b7e; font-size: 19rpx; }
+.play-options { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10rpx; }
+.play-option { min-width: 0; min-height: 104rpx; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 12rpx 6rpx; border: 1rpx solid #ded5c7; border-radius: 11rpx; background: #faf6ee; color: #756f65; text-align: center; transition: border-color .15s ease, background .15s ease, color .15s ease; }
+.play-option--hover { background: #f4ecdf; }
+.play-option--active { border-color: var(--seal); background: #fff2ed; color: var(--seal); box-shadow: inset 0 0 0 1rpx rgba(200,50,43,.08); }
+.play-name { display: block; width: 100%; font-size: 24rpx; font-weight: 800; line-height: 1.2; white-space: nowrap; }
+.play-hint { display: block; width: 100%; margin-top: 8rpx; font-size: 17rpx; line-height: 1.35; white-space: normal; word-break: break-all; }
 .ticket { position: relative; overflow: hidden; padding: 32rpx 28rpx 24rpx; border: 1rpx solid #d8cebc; border-radius: 8rpx; background: var(--paper-light); box-shadow: 0 18rpx 50rpx rgba(62,48,29,.08); }
 .ticket::before { content: ""; position: absolute; top: 0; bottom: 0; left: 13rpx; border-left: 2rpx dotted #d8cebc; }
 .ticket-head { display: flex; align-items: flex-start; justify-content: space-between; padding-left: 10rpx; }
@@ -55,6 +59,12 @@
 .notice-mark { flex: none; width: 38rpx; height: 38rpx; display: flex; align-items: center; justify-content: center; border: 2rpx solid var(--muted); border-radius: 50%; text-align: center; line-height: 1; }
 
 @media (max-width: 340px) {
+  .lottery-option { height: 64rpx; font-size: 23rpx; }
+  .play-panel { padding: 16rpx; }
+  .play-options { gap: 7rpx; }
+  .play-option { min-height: 100rpx; padding-right: 3rpx; padding-left: 3rpx; }
+  .play-name { font-size: 22rpx; }
+  .play-hint { font-size: 16rpx; }
   .quantity-row { align-items: flex-start; gap: 12rpx; }
   .quantity-hint { font-size: 18rpx; }
   .stepper { gap: 8rpx; }

@@ -8,18 +8,21 @@
   </view>
 
   <view class="lottery-switch" aria-label="切换彩种">
-    <button class="lottery-option {{lottery === 'ssq' ? 'active' : ''}}" data-lottery="ssq" bindtap="switchLottery">双色球</button>
-    <button class="lottery-option {{lottery === 'dlt' ? 'active' : ''}}" data-lottery="dlt" bindtap="switchLottery">大乐透</button>
-    <button class="lottery-option {{lottery === 'pl3' ? 'active' : ''}}" data-lottery="pl3" bindtap="switchLottery">排列3</button>
+    <view class="lottery-option {{lottery === 'ssq' ? 'active' : ''}}" data-lottery="ssq" bindtap="switchLottery" hover-class="lottery-option--hover" role="button" aria-pressed="{{lottery === 'ssq'}}">双色球</view>
+    <view class="lottery-option {{lottery === 'dlt' ? 'active' : ''}}" data-lottery="dlt" bindtap="switchLottery" hover-class="lottery-option--hover" role="button" aria-pressed="{{lottery === 'dlt'}}">大乐透</view>
+    <view class="lottery-option {{lottery === 'pl3' ? 'active' : ''}}" data-lottery="pl3" bindtap="switchLottery" hover-class="lottery-option--hover" role="button" aria-pressed="{{lottery === 'pl3'}}">排列3</view>
   </view>
 
   <view class="play-panel" wx:if="{{lottery === 'pl3'}}">
-    <view class="control-label play-label">排列3玩法</view>
+    <view class="play-head">
+      <view class="play-label">选择玩法</view>
+      <view class="play-price">每注 2 元</view>
+    </view>
     <view class="play-options">
-      <button class="play-option {{item.selected ? 'play-option--active' : ''}}" wx:for="{{pl3Plays}}" wx:key="key" data-play="{{item.key}}" bindtap="selectPl3Play">
+      <view class="play-option {{item.selected ? 'play-option--active' : ''}}" wx:for="{{pl3Plays}}" wx:key="key" data-play="{{item.key}}" bindtap="selectPl3Play" hover-class="play-option--hover" role="button" aria-pressed="{{item.selected}}">
         <text class="play-name">{{item.name}}</text>
         <text class="play-hint">{{item.hint}}</text>
-      </button>
+      </view>
     </view>
   </view>
 
