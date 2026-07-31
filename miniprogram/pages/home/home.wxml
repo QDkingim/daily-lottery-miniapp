@@ -11,6 +11,7 @@
     <view class="lottery-option {{lottery === 'ssq' ? 'active' : ''}}" data-lottery="ssq" bindtap="switchLottery" hover-class="lottery-option--hover" role="button" aria-pressed="{{lottery === 'ssq'}}">双色球</view>
     <view class="lottery-option {{lottery === 'dlt' ? 'active' : ''}}" data-lottery="dlt" bindtap="switchLottery" hover-class="lottery-option--hover" role="button" aria-pressed="{{lottery === 'dlt'}}">大乐透</view>
     <view class="lottery-option {{lottery === 'pl3' ? 'active' : ''}}" data-lottery="pl3" bindtap="switchLottery" hover-class="lottery-option--hover" role="button" aria-pressed="{{lottery === 'pl3'}}">排列3</view>
+    <view class="lottery-option {{lottery === 'pl5' ? 'active' : ''}}" data-lottery="pl5" bindtap="switchLottery" hover-class="lottery-option--hover" role="button" aria-pressed="{{lottery === 'pl5'}}">排列5</view>
   </view>
 
   <view class="play-panel" wx:if="{{lottery === 'pl3'}}">

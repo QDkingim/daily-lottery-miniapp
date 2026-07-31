@@ -55,7 +55,9 @@ Page({
   async loadStats() {
     try {
       const draws = await fetchDraws()
-      if (!draws.ssq.length || !draws.dlt.length || !draws.pl3.length) throw new Error("部分彩种暂无有效历史开奖数据")
+      if (!draws.ssq.length || !draws.dlt.length || !draws.pl3.length || !draws.pl5.length) {
+        throw new Error("部分彩种暂无有效历史开奖数据")
+      }
       ;(["ssq", "dlt"] as LotteryType[]).forEach((lottery) => {
         const config = LOTTERIES[lottery]
         this.weights[lottery] = {
@@ -68,6 +70,11 @@ Page({
         back: [],
         positions: [0, 1, 2].map((position) => buildPositionWeights(draws.pl3, position)),
         aggregate: buildAggregateDigitWeights(draws.pl3)
+      }
+      this.weights.pl5 = {
+        front: [],
+        back: [],
+        positions: Array.from({ length: 5 }, (_, position) => buildPositionWeights(draws.pl5, position))
       }
       this.setData({ statsReady: true, statsStatus: "冷热分类基于最近50期真实开奖统计" })
     } catch (error) {
@@ -144,7 +151,7 @@ Page({
         playName: play ? PLAY_NAMES[play] : undefined,
         createdAt: `${now.getMonth() + 1}/${now.getDate()} ${now.getHours().toString().padStart(2, "0")}:${now.getMinutes().toString().padStart(2, "0")}`,
         favorite: false,
-        frontText: pick.front.map(lottery === "pl3" ? formatDigit : formatNumber),
+        frontText: pick.front.map(lottery === "pl3" || lottery === "pl5" ? formatDigit : formatNumber),
         backText: pick.back.map(formatNumber)
       }
     })
@@ -174,6 +181,14 @@ Page({
         groups.set(name, numbers)
       })
       const text = Array.from(groups, ([name, numbers]) => `${name}:\n${numbers.join("\n")}`).join("\n\n")
+      wx.setClipboardData({
+        data: text,
+        success: () => wx.showToast({ title: "本组号码已复制", icon: "success" })
+      })
+      return
+    }
+    if (this.data.lottery === "pl5") {
+      const text = `排列5:\n${this.data.picks.map((pick) => pick.frontText.join(" ")).join("\n")}`
       wx.setClipboardData({
         data: text,
         success: () => wx.showToast({ title: "本组号码已复制", icon: "success" })

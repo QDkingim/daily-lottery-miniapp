@@ -48,14 +48,15 @@ export async function fetchDraws(refresh = false): Promise<Record<LotteryType, D
   return {
     ssq: formatDraws(result.data.ssq || []),
     dlt: formatDraws(result.data.dlt || []),
-    pl3: formatDraws(result.data.pl3 || [])
+    pl3: formatDraws(result.data.pl3 || []),
+    pl5: formatDraws(result.data.pl5 || [])
   }
 }
 
 function formatDraws(draws: CloudDraw[]): DrawResult[] {
   return draws.map((draw) => ({
     ...draw,
-    frontText: draw.frontNumbers.map(draw.lottery === "pl3" ? String : formatNumber),
+    frontText: draw.frontNumbers.map(draw.lottery === "pl3" || draw.lottery === "pl5" ? String : formatNumber),
     backText: draw.backNumbers.map(formatNumber),
     note: "数据来自阿里云市场接口，请以官方开奖结果为准"
   }))

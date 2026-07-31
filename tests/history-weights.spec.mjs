@@ -33,3 +33,11 @@ assert.ok(hundreds.find((item) => item.number === 0).hotWeight > hundreds.find((
 assert.ok(aggregate.find((item) => item.number === 9).hotWeight > aggregate.find((item) => item.number === 1).hotWeight)
 
 console.log("PL3 position and aggregate weight tests passed.")
+
+const pl5Draws = Array.from({ length: 50 }, () => ({ frontNumbers: [0, 1, 2, 3, 8] }))
+const units = buildPositionWeights(pl5Draws, 4)
+assert.equal(units.length, 10)
+assert.equal(units.find((item) => item.number === 8).category, "热")
+assert.ok(units.find((item) => item.number === 8).hotWeight > units.find((item) => item.number === 9).hotWeight)
+
+console.log("PL5 fifth-position weight tests passed.")

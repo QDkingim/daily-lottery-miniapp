@@ -84,7 +84,7 @@ exports.main = async (event) => {
     const action = (event && event.action) || "list"
     const refresh = action === "refresh"
     const requested = event && event.lottery
-    const lotteries = requested ? [normalizeType(requested)] : ["ssq", "dlt", "pl3"]
+    const lotteries = requested ? [normalizeType(requested)] : ["ssq", "dlt", "pl3", "pl5"]
     const entries = await Promise.all(lotteries.map(async (lottery) => [lottery, await loadLottery(lottery, refresh)]))
     return { ok: true, data: Object.fromEntries(entries), updatedAt: new Date().toISOString() }
   } catch (error) {

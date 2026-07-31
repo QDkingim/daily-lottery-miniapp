@@ -16,6 +16,12 @@ assert.deepEqual(parseOpenCode("pl3", "007"), {
 assert.deepEqual(parseOpenCode("pl3", "8,8,8"), {
   frontNumbers: [8, 8, 8], backNumbers: []
 })
+assert.deepEqual(parseOpenCode("pl5", "0,0,3,8,8"), {
+  frontNumbers: [0, 0, 3, 8, 8], backNumbers: []
+})
+assert.deepEqual(parseOpenCode("pl5", "00388"), {
+  frontNumbers: [0, 0, 3, 8, 8], backNumbers: []
+})
 
 const history = normalizeHistory("ssq", {
   code: 200,
@@ -27,5 +33,7 @@ assert.throws(() => parseOpenCode("ssq", "01,01,03,04,05,06+07"))
 assert.throws(() => parseOpenCode("dlt", "01,02,03,04,36+06+07"))
 assert.throws(() => parseOpenCode("pl3", "1,2"))
 assert.throws(() => parseOpenCode("pl3", "1,2,10"))
+assert.throws(() => parseOpenCode("pl5", "0,0,3,8"))
+assert.throws(() => parseOpenCode("pl5", "0,0,3,8,10"))
 
 console.log("Provider parser tests passed.")

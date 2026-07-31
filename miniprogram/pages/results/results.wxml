@@ -2,7 +2,7 @@
   <view class="page-head">
     <view class="kicker">DRAW ARCHIVE</view>
     <view class="headline">开奖结果</view>
-    <view class="intro">展示双色球、大乐透与排列3最新一期数据，请以官方开奖结果为准。</view>
+    <view class="intro">展示双色球、大乐透、排列3与排列5最新一期开奖号码，请以官方开奖结果为准。</view>
   </view>
   <view class="warning" wx:if="{{error}}">{{error}}</view>
   <view class="loading" wx:if="{{loading}}">正在读取开奖数据…</view>
@@ -21,6 +21,6 @@
   <button class="refresh" bindtap="refresh" loading="{{loading}}">刷新数据</button>
   <view class="data-plan">
     <view class="data-plan-title">数据说明</view>
-    <view>数据来自阿里云市场接口，云函数已按各彩种规则校验期号、日期、号码数量与范围。最近更新：{{updatedAt || '尚未成功更新'}}</view>
+    <view>数据来自历史开奖接口，云函数已按各彩种规则校验期号、日期、号码数量与范围。排列5仅展示开奖号码，不查询中奖奖级结果。最近更新：{{updatedAt || '尚未成功更新'}}</view>
   </view>
 </view>

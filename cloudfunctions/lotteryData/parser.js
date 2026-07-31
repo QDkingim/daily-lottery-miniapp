@@ -1,13 +1,15 @@
 const RULES = {
   ssq: { name: "双色球", providerType: "ssq", frontMax: 33, frontCount: 6, backMax: 16, backCount: 1 },
   dlt: { name: "大乐透", providerType: "cjdlt", frontMax: 35, frontCount: 5, backMax: 12, backCount: 2 },
-  pl3: { name: "排列3", providerType: "pl3", frontMax: 9, frontCount: 3, backMax: 0, backCount: 0, orderedDigits: true }
+  pl3: { name: "排列3", providerType: "pl3", frontMax: 9, frontCount: 3, backMax: 0, backCount: 0, orderedDigits: true },
+  pl5: { name: "排列5", providerType: "pl5", frontMax: 9, frontCount: 5, backMax: 0, backCount: 0, orderedDigits: true }
 }
 
 function normalizeType(type) {
   if (type === "ssq") return "ssq"
   if (type === "dlt" || type === "cjdlt") return "dlt"
   if (type === "pl3") return "pl3"
+  if (type === "pl5") return "pl5"
   throw new Error("不支持的彩种")
 }
 
@@ -15,7 +17,8 @@ function parseOpenCode(type, openCode) {
   const lottery = normalizeType(type)
   const rule = RULES[lottery]
   const rawCode = String(openCode || "").trim()
-  const compactDigits = lottery === "pl3" && /^\d{3}$/.test(rawCode) ? rawCode.split("").map(Number) : null
+  const compactPattern = new RegExp(`^\\d{${rule.frontCount}}$`)
+  const compactDigits = rule.orderedDigits && compactPattern.test(rawCode) ? rawCode.split("").map(Number) : null
   const matches = rawCode.match(/\d+/g)
   const values = compactDigits || (matches ? matches.map(Number) : [])
 

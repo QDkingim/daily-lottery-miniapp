@@ -83,3 +83,20 @@ function makeDigitWeights() {
 }
 
 console.log("PL3 direct, group3 and group6 invariant checks passed.")
+
+const pl5Weights = {
+  front: [],
+  back: [],
+  positions: Array.from({ length: 5 }, makeDigitWeights)
+}
+
+for (const mode of ["random", "hot", "cold", "balanced"]) {
+  for (let index = 0; index < 500; index += 1) {
+    const pick = generatePick("pl5", mode, pl5Weights).front
+    assert.equal(pick.length, 5)
+    assert.ok(pick.every((value) => value >= 0 && value <= 9))
+  }
+}
+assert.deepEqual(generatePick("pl5", "random", pl5Weights, () => 0).front, [0, 0, 0, 0, 0])
+
+console.log("PL5 five-position invariant checks passed.")
